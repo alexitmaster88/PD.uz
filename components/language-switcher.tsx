@@ -3,7 +3,7 @@
 import React, { useState, useEffect, startTransition } from "react"
 import { useLanguage } from "@/contexts/language-context"
 import { Button } from "@/components/ui/button"
-import { ChevronUp, Facebook, Instagram, MessageCircle, Youtube } from "lucide-react"
+import { ChevronUp, Facebook, Instagram, Youtube } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"

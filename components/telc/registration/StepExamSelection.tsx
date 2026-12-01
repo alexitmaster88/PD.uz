@@ -159,7 +159,7 @@ function formatDate(dateStr: string, lang: string) {
 }
 
 export default function StepExamSelection({
-  data, lang, preloadedExams, preloadedLevels, onDataChange, onNext, onPrevious,
+  data, lang, preloadedExams, preloadedLevels, onDataChange, onNext,
 }: Props) {
   const l = (ui[lang] ?? ui.en)!
   const rl = (regionLabels[lang] ?? regionLabels.en)!
@@ -182,8 +182,8 @@ export default function StepExamSelection({
     })
   }, [preloadedExams, preloadedLevels])
 
-  const allExams: ApiExam[] = preloadedExams ?? localExams ?? []
-  const levels: ExamLevel[] = preloadedLevels ?? localLevels ?? []
+  const allExams = useMemo<ApiExam[]>(() => preloadedExams ?? localExams ?? [], [preloadedExams, localExams])
+  const levels = useMemo<ExamLevel[]>(() => preloadedLevels ?? localLevels ?? [], [preloadedLevels, localLevels])
   const isLoading = preloadedExams === undefined && localExams === null
 
   const activeRegions = useMemo(() => {

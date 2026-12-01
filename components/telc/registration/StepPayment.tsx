@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { Loader2, Check } from "lucide-react"
 import { toast } from "sonner"
+import Image from "next/image"
 
 interface Props {
   registrationId: number
@@ -203,12 +204,12 @@ export default function StepPayment({ registrationId, amount, lang, onPaymentCom
 
                 {/* Logo */}
                 <div className="h-14 w-full flex items-center justify-center px-2">
-                  <img src={m.logo} alt={m.id} className="max-h-full max-w-full object-contain" />
+                  <Image src={m.logo} alt={m.id} width={56} height={56} className="max-h-full max-w-full object-contain" />
                 </div>
 
                 {/* QR code thumbnail */}
                 <div className="w-[88px] h-[88px] rounded-xl overflow-hidden border border-slate-100 bg-white p-1 shadow-sm">
-                  <img src={QR_IMAGE} alt="QR" className="w-full h-full object-contain" />
+                  <Image src={QR_IMAGE} alt="QR" width={80} height={80} className="w-full h-full object-contain" />
                 </div>
 
                 {/* Label */}
@@ -224,9 +225,11 @@ export default function StepPayment({ registrationId, amount, lang, onPaymentCom
         <div className="mb-6 rounded-xl border border-blue-200 bg-blue-50 p-5">
           <h4 className="font-semibold text-blue-900 mb-4 text-center">{l.instructions}</h4>
           <div className="flex justify-center mb-5">
-            <img
+            <Image
               src={QR_IMAGE}
               alt="QR Code"
+              width={192}
+              height={192}
               className="w-48 h-48 object-contain rounded-xl border border-blue-100 bg-white p-2 shadow-sm"
             />
           </div>

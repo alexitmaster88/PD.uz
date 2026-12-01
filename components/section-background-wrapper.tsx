@@ -1,7 +1,6 @@
 "use client"
 
 import type { ReactNode } from "react"
-import Image from "next/image"
 
 interface SectionBackgroundWrapperProps {
   children: ReactNode
@@ -9,9 +8,7 @@ interface SectionBackgroundWrapperProps {
 
 const SectionBackgroundWrapper = ({
   children,
-}: {
-  children: ReactNode
-}) => {
+}: SectionBackgroundWrapperProps) => {
   return (
     <section className="py-16 md:py-24 relative">
       <div className="relative z-10 bg-white/20 rounded-lg p-6">
