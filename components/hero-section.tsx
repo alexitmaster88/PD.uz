@@ -8,7 +8,6 @@ import { useLanguage } from "@/contexts/language-context";
 import { AlertCircle, X } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { motion, AnimatePresence } from "framer-motion";
-import { usePathname } from "next/navigation";
 import Image from "next/image";
 
 type Lang = "de" | "uz" | "en" | "ru";
@@ -23,7 +22,6 @@ const FLAG_SRC: Record<Lang, string> = {
 const HeroSection = () => {
   const { language, setLanguage, t, detectedLanguage, getLanguagePath } = useLanguage();
   const [showLanguageAlert, setShowLanguageAlert] = useState(false);
-  const pathname = usePathname();
 
   useEffect(() => {
     // Show the alert if language was automatically detected and no preference was saved

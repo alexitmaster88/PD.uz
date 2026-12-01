@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect, useCallback } from "react";
+import { useRef, useEffect } from "react";
 import { ExternalLink } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import Image from "next/image";
