@@ -117,7 +117,7 @@ NEXT_PUBLIC_PAYME_ENV=test             # Set to "test" for sandbox; omit or set 
 - Ticket download (`SuccessScreen.tsx`) is browser print → "Save as PDF", not a generated PDF file, and is only available on the success screen (refreshing loses it). A server-generated PDF would need per-registration access control and embedded Cyrillic fonts
 - `StepPayment.tsx` — Payme QR/button is wired up via CDN script; Click method still shows placeholder QR icon (Click SDK integration pending)
 - `xlsx` is installed from the SheetJS CDN tarball (the npm package is abandoned/vulnerable) — keep it that way
-- `pnpm.overrides` in `package.json` force patched versions of Next's bundled `postcss`/`sharp` and transitive `nanoid`/`source-map-js` — re-check with `pnpm audit` before removing
+- `pnpm.overrides` in `package.json` force patched versions of Next's bundled `postcss`/`sharp`, transitive `nanoid`/`source-map-js`/`postcss-selector-parser`/`cross-spawn`, and drizzle-kit's old esbuild (via `@esbuild-kit/core-utils`) — re-check with `pnpm audit` before removing
 - Stale backup files in `components/` (`.bak`, `.bak2`, `.old`, `.fixed`, `.new` suffixes) — do not treat as canonical
 
 **Deployment:** Vercel — project `pd-uz` under the `profideutschuz-9760` account serves `profi-deutsch.uz`; pushes to `main` deploy to production, other branches get Preview deployments. Node version comes from `engines.node` in `package.json`. A second Vercel project (also `pd-uz`, under `alexitmaster88`'s account) is connected to the same repo and posts failing GitHub statuses — ignore it. `amplify.yml` is legacy (AWS Amplify is not serving the site).
