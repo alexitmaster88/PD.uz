@@ -1,0 +1,23 @@
+# Dependabot: weekly, grouped dependency updates.
+# Security updates are always raised immediately (enable "Dependabot security updates"
+# in GitHub → Settings → Code security). `cooldown` makes version updates wait until a
+# release is a few days old, which avoids pulling in freshly published (possibly
+# compromised or quickly-retracted) packages.
+version: 2
+updates:
+  - package-ecosystem: "npm" # also covers pnpm (pnpm-lock.yaml)
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      timezone: "Asia/Tashkent"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      # xlsx is installed from the SheetJS CDN tarball on purpose (see CLAUDE.md)
+      - dependency-name: "xlsx"
