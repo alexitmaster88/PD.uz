@@ -35,6 +35,8 @@ const COUNTRIES: { value: string; label: Record<string, string> }[] = [
   { value: "Other",         label: { uz: "Boshqa",        en: "Other",         de: "Andere",        ru: "Другое"        } },
 ]
 
+const DOC_NUMBER_MAX_LENGTH = 30
+
 const labels: Record<string, Record<string, string>> = {
   en: {
     title: "Personal Information",
@@ -225,7 +227,15 @@ export default function StepPersonalInfo({ data, lang, onDataChange, onRegistrat
     return () => clearInterval(interval)
   }, [termsOpen])
 
+  // The strict "2 letters + 7 digits" format only applies to Uzbek documents.
+  // Other countries' document numbers vary, so any value is accepted.
+  const isUzbekDoc = data.countryOfBirth === "Uzbekistan"
+
   const handlePassportChange = (raw: string) => {
+    if (!isUzbekDoc) {
+      onDataChange({ passportNumber: raw.slice(0, DOC_NUMBER_MAX_LENGTH) })
+      return
+    }
     const v = raw.toUpperCase()
     let result = ""
     for (const ch of v) {
@@ -250,7 +260,7 @@ export default function StepPersonalInfo({ data, lang, onDataChange, onRegistrat
     if (!data.currentAddress.trim()) e.currentAddress = l.errAddress
     if (!data.passportNumber.trim()) {
       e.passportNumber = l.errPassport
-    } else if (!/^[A-Z]{2}[0-9]{7}$/.test(data.passportNumber)) {
+    } else if (isUzbekDoc && !/^[A-Z]{2}[0-9]{7}$/.test(data.passportNumber)) {
       e.passportNumber = l.errPassportFormat
     }
     if (!data.agreeTerms) e.agreeTerms = l.errTerms
@@ -298,7 +308,7 @@ export default function StepPersonalInfo({ data, lang, onDataChange, onRegistrat
           examId: data.examId,
           firstName: data.firstName, lastName: data.lastName,
           phoneNumber: data.phoneNumber, email: data.email,
-          passportNumber: data.passportNumber,
+          passportNumber: data.passportNumber.trim(),
           dateOfBirth: data.dateOfBirth, gender: data.gender,
           nationality: data.nationality, countryOfBirth: data.countryOfBirth,
           cityOfBirth: data.cityOfBirth, currentAddress: data.currentAddress,
@@ -536,8 +546,8 @@ export default function StepPersonalInfo({ data, lang, onDataChange, onRegistrat
           {/* Document number */}
           <div>
             <label className={labelCls}>{l.docNumber}<span className="text-red-500 ml-0.5">*</span></label>
-            <input className={inputCls} placeholder="AB1234567"
-              value={data.passportNumber} maxLength={9}
+            <input className={inputCls} placeholder={isUzbekDoc ? "AB1234567" : ""}
+              value={data.passportNumber} maxLength={isUzbekDoc ? 9 : DOC_NUMBER_MAX_LENGTH}
               onChange={e => handlePassportChange(e.target.value)} />
             {errors.passportNumber && <p className={errCls}>{errors.passportNumber}</p>}
           </div>
