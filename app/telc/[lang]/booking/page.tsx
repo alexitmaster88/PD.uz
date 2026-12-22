@@ -209,7 +209,6 @@ export default async function TelcBookingPage({ params }: PageProps) {
     .eq("is_active", true)
     .gte("exam_date", new Date().toISOString())
     .order("exam_date")
-    .limit(20)
 
   const rawExams = upcomingExams ?? []
   const safeLevels = (levels ?? []).slice().sort((a, b) => {
@@ -399,9 +398,9 @@ export default async function TelcBookingPage({ params }: PageProps) {
             </div>
           ) : (
             <div className="overflow-hidden rounded-2xl border border-white/40 bg-white/60 shadow-sm backdrop-blur-md">
-              <div className="overflow-x-auto">
+              <div className="h-[70vh] max-h-[32rem] overflow-auto">
                 <table className="w-full text-sm">
-                  <thead>
+                  <thead className="sticky top-0 z-10 bg-[#f5f4fa]">
                     <tr className="border-b border-[#130080]/10 bg-[#130080]/5">
                       {[t.colLevel, t.colDate, t.colTime, t.colLocation, t.colSpots, t.colAction].map((h, i) => (
                         <th key={i} className="px-5 py-3.5 text-left text-xs font-semibold tracking-wide text-[#130080]/70">{h}</th>
