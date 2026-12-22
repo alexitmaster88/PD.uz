@@ -402,18 +402,20 @@ export default async function TelcBookingPage({ params }: PageProps) {
                 <table className="w-full text-sm">
                   <thead className="sticky top-0 z-10 bg-[#f5f4fa]">
                     <tr className="border-b border-[#130080]/10 bg-[#130080]/5">
+                      <th scope="col" className="px-5 py-3.5 text-center text-xs font-semibold tracking-wide text-[#130080]/70">#</th>
                       {[t.colLevel, t.colDate, t.colTime, t.colLocation, t.colSpots, t.colAction].map((h, i) => (
                         <th key={i} className="px-5 py-3.5 text-left text-xs font-semibold tracking-wide text-[#130080]/70">{h}</th>
                       ))}
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#130080]/8">
-                    {safeExams.map((ex) => {
+                    {safeExams.map((ex, index) => {
                       const spots = ex.capacity - ex.registered_count
                       const isFull = spots <= 0
                       const isAlmostFull = spots <= 5 && spots > 0
                       return (
                         <tr key={ex.id} className="transition-colors hover:bg-[#130080]/5">
+                          <td className="px-5 py-3.5 text-center text-[#130080]/60">{index + 1}</td>
                           <td className="px-5 py-3.5">
                             <span className="inline-flex items-center rounded-lg bg-[#130080]/10 px-2.5 py-1 text-xs font-bold text-[#130080]">
                               {ex.exam_levels?.level ?? `#${ex.level_id}`}
