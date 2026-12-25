@@ -1,13 +1,10 @@
 import type React from "react"
-import { Inter } from "next/font/google"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import LanguageSwitcher from "@/components/language-switcher"
 import LeftSlidingMenu from "@/components/left-sliding-menu"
 import type { Metadata } from "next"
 import { LanguageProvider } from "@/contexts/language-context"
-
-const inter = Inter({ subsets: ["latin", "cyrillic"] })
 
 // Define supported languages
 const languages = ["de", "en", "ru", "uz"]

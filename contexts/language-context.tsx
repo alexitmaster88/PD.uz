@@ -118,15 +118,18 @@ export function LanguageProvider({ children, initialLanguage }: LanguageProvider
     return `/${language}${pathWithoutLang === "/" ? "" : pathWithoutLang}`
   }
 
+  // Keep language state in sync with the URL (initial load, back/forward navigation)
   useEffect(() => {
     if (!pathname) return
 
     const pathLang = getLanguageFromPath(pathname) || getTelcLanguageFromPath(pathname)
-    if (pathLang && pathLang !== language) {
+    if (pathLang) {
       setLanguageState(pathLang)
       document.documentElement.lang = pathLang
     }
+  }, [pathname])
 
+  useEffect(() => {
     // Detect browser language
     const browserLang = detectBrowserLanguage()
     setDetectedLanguage(browserLang)
@@ -176,7 +179,7 @@ export function LanguageProvider({ children, initialLanguage }: LanguageProvider
     try {
       const scrollState = { path: currentPath, y: window.scrollY || 0 }
       sessionStorage.setItem("lang-switch-scroll", JSON.stringify(scrollState))
-    } catch (e) {
+    } catch {
       // ignore
     }
 
@@ -198,7 +201,7 @@ export function LanguageProvider({ children, initialLanguage }: LanguageProvider
         window.scrollTo({ top: y || 0 })
       })
       sessionStorage.removeItem("lang-switch-scroll")
-    } catch (e) {
+    } catch {
       // ignore
     }
   }, [])

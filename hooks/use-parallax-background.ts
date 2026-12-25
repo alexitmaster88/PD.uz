@@ -4,7 +4,6 @@ import { useEffect } from 'react';
 
 export function useParallaxBackground() {
   useEffect(() => {
-    let lastScrollY = window.scrollY;
     let ticking = false;
 
     const updateBackground = () => {
@@ -20,8 +19,7 @@ export function useParallaxBackground() {
       
       document.body.style.setProperty('--bg-translate-y', `${translateY}px`);
       document.body.style.setProperty('--bg-translate-x', `${translateX}px`);
-      
-      lastScrollY = scrolled;
+
       ticking = false;
     };
 

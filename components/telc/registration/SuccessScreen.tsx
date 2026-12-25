@@ -2,7 +2,6 @@
 
 import { useEffect } from "react"
 import { CheckCircle, Download, Home } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { CONTACT } from "@/lib/contact"
 import type { RegistrationFormData } from "@/types/telc-registration"

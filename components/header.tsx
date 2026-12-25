@@ -8,14 +8,12 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Menu, X, Globe } from "lucide-react"
 import { useLanguage } from "@/contexts/language-context"
-import { usePathname } from "next/navigation"
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [showLanguageSwitcher, setShowLanguageSwitcher] = useState(false)
   const [isLanguageMenuOpen, setIsLanguageMenuOpen] = useState(false)
   const { t, getLanguagePath, language, setLanguage } = useLanguage()
-  const pathname = usePathname()
   useEffect(() => {
     const handleScroll = () => {
       // Show language switcher when scrolled past 300px
@@ -52,14 +50,6 @@ const Header = () => {
         </Link>
       )
     }
-
-  // Function to toggle between languages
-    const toggleLanguage = () => {
-    const languages: ("de" | "uz" | "en" | "ru")[] = ["de", "uz", "en", "ru"]
-    const currentIndex = languages.indexOf(language as "de" | "uz" | "en" | "ru")
-    const nextIndex = (currentIndex + 1) % languages.length
-    setLanguage(languages[nextIndex] as "de" | "en" | "ru" | "uz")
-  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/15 backdrop-blur-2xl shadow-lg">
@@ -131,9 +121,11 @@ const Header = () => {
                           setIsLanguageMenuOpen(false)
                         }}
                       >
-                        <img
+                        <Image
                           src={lang.flag}
                           alt={`${lang.name} flag`}
+                          width={16}
+                          height={16}
                           className="w-4 h-4 rounded-full mr-2 object-cover"
                         />
                         <span>{lang.name}</span>
@@ -179,9 +171,11 @@ const Header = () => {
                           setIsLanguageMenuOpen(false)
                         }}
                       >
-                        <img
+                        <Image
                           src={lang.flag}
                           alt={`${lang.name} flag`}
+                          width={16}
+                          height={16}
                           className="w-4 h-4 rounded-full mr-2 object-cover"
                         />
                         <span>{lang.name}</span>
